@@ -34,6 +34,18 @@ export const PAGE_SEO: Record<PageType, PageSEOMetadata> = {
       { name: 'Services', url: 'https://www.novexasolutions.uk/services' }
     ]
   },
+  PORTFOLIO: {
+    title: 'Portfolio | 100 Websites & 12 Android Apps | Novexa Solutions',
+    description: 'Explore Novexa Solutions portfolio featuring 100 delivered websites across 16 industries and 12 published Android applications on Google Play.',
+    canonical: 'https://www.novexasolutions.uk/portfolio',
+    ogTitle: 'Portfolio | 100 Websites & 12 Android Apps | Novexa Solutions',
+    ogDescription: 'Explore Novexa Solutions portfolio featuring 100 delivered websites across 16 industries and 12 published Android applications on Google Play.',
+    ogUrl: 'https://www.novexasolutions.uk/portfolio',
+    breadcrumbs: [
+      { name: 'Home', url: 'https://www.novexasolutions.uk/' },
+      { name: 'Portfolio', url: 'https://www.novexasolutions.uk/portfolio' }
+    ]
+  },
   PRICING: {
     title: 'Packages & Pricing | Web Development & Digital Solutions | Novexa Solutions',
     description: 'Explore transparent pricing packages for web development, UI/UX, mobile apps, and enterprise digital solutions from Novexa Solutions UK. Starting from $499.',

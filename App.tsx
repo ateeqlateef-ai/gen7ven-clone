@@ -10,6 +10,7 @@ import TechCapabilitiesSection from './components/TechCapabilitiesSection';
 import CTASection from './components/CTASection';
 import ClientTrustSection from './components/ClientTrustSection';
 import PricingSection from './components/PricingSection';
+import PortfolioSection from './components/PortfolioSection';
 import ContactForm from './components/ContactForm';
 import { SITE_INFO } from './data/siteData';
 import { PageType } from './types';
@@ -186,6 +187,32 @@ const App: React.FC = () => {
             <ClientTrustSection />
             <TechCapabilitiesSection />
             <CTASection />
+          </div>
+        )}
+
+        {currentPage === 'PORTFOLIO' && (
+          <div className="animate-fade-in pt-8">
+            <header className="px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center py-12 md:py-16">
+              {/* Semantic Breadcrumb Navigation */}
+              <nav aria-label="Breadcrumb" className="mb-5 flex items-center justify-center gap-2 text-xs font-medium text-slate-500">
+                <a href="/" className="hover:text-blue-600 transition-colors">Home</a>
+                <span className="text-slate-300" aria-hidden="true">/</span>
+                <span className="text-slate-900 font-semibold" aria-current="page">Portfolio</span>
+              </nav>
+
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-100 text-blue-600 text-xs font-bold uppercase tracking-widest mb-4">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Verified Track Record</span>
+              </span>
+              <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-slate-900 tracking-tight leading-tight font-display">
+                Websites & Mobile Apps Portfolio
+              </h1>
+              <p className="mt-5 text-slate-600 text-base sm:text-lg leading-relaxed max-w-3xl mx-auto font-normal">
+                Explore 100 delivered websites across 16 industries and 12 published Android applications live on Google Play — engineered for performance, scalability, and commercial results.
+              </p>
+            </header>
+
+            <PortfolioSection />
           </div>
         )}
 
