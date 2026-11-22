@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    <linearGradient id="novexaGrad" x1="112" y1="144" x2="320" y2="368" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0ea5e9" />
+      <stop offset="55%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#FFFFFF" />
+  <rect x="14" y="14" width="484" height="484" rx="102" fill="#F8FAFF" stroke="#E2E8F0" stroke-width="14" />
+  <!-- Geometric N Monogram -->
+  <path d="M112 368V144H172L260 282V144H320V368H260L172 230V368H112Z" fill="url(#novexaGrad)" />
+  <!-- Sky-Blue Accent Node -->
+  <circle cx="372" cy="176" r="30" fill="#0EA5E9" />
+</svg>

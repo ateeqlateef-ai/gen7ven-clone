@@ -11,9 +11,15 @@
   <meta property="og:url" content="https://www.novexasolutions.uk/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Novexa Solutions">
+  <meta property="og:image" content="https://www.novexasolutions.uk/logo.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="Novexa Solutions Logo">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Novexa Solutions | Digital Technology & Web Development Agency UK">
   <meta name="twitter:description" content="Novexa Solutions is a premier UK digital technology agency engineering resilient web applications, intuitive mobile apps, modern UI/UX, and enterprise AI solutions.">
+  <meta name="twitter:image" content="https://www.novexasolutions.uk/logo.png">
   
   <!-- Organization, ProfessionalService and WebSite Structured Data (Schema.org JSON-LD) -->
   <script type="application/ld+json">
@@ -26,7 +32,18 @@
         "name": "Novexa Solutions",
         "legalName": "Novexa Solutions",
         "url": "https://www.novexasolutions.uk/",
-        "logo": "https://www.novexasolutions.uk/favicon.ico",
+        "logo": {
+          "@type": "ImageObject",
+          "@id": "https://www.novexasolutions.uk/#logo",
+          "url": "https://www.novexasolutions.uk/logo.png",
+          "contentUrl": "https://www.novexasolutions.uk/logo.png",
+          "width": 512,
+          "height": 512,
+          "caption": "Novexa Solutions"
+        },
+        "image": {
+          "@id": "https://www.novexasolutions.uk/#logo"
+        },
         "description": "Novexa Solutions is an international digital technology agency providing UI/UX design, web development, mobile app development, brand identity, SEO marketing, and AI solutions.",
         "email": "contact@novexasolutions.uk",
         "address": {
@@ -104,8 +121,18 @@
   }
   </script>
   
-  <!-- Modern Geometric Monogram Favicon for Novexa Solutions (Clean Light Theme) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='nxGrad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230ea5e9'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23ffffff' stroke='%23e2e8f0' stroke-width='2'/%3E%3Cpath d='M18 46V18L32 37V18H40V46L26 27V46H18Z' fill='url(%23nxGrad)'/%3E%3Ccircle cx='46' cy='18' r='3.5' fill='%230ea5e9'/%3E%3C/svg%3E">
+  <!-- Crawlable Multi-Size Favicons & Site Icons for Google Search and Browsers -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="144x144" href="/favicon-144x144.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#2563EB">
 
   <!-- Google Fonts: Plus Jakarta Sans for UI & Space Grotesk for Headings -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
