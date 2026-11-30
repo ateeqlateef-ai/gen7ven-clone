@@ -1,3 +1,9 @@
+import {
+  generateMetaEventId,
+  sendCapiEvent,
+  type CapiClientUserData
+} from './capi';
+
 declare global {
   interface Window {
     fbq?: (...args: unknown[]) => void;
@@ -12,21 +18,32 @@ function callFbq(...args: unknown[]) {
 }
 
 export function trackMetaPageView() {
-  callFbq('track', 'PageView');
+  const eventId = generateMetaEventId('pv');
+  callFbq('track', 'PageView', {}, { eventID: eventId });
+  void sendCapiEvent('PageView', { eventId });
 }
 
-export function trackMetaLead() {
-  callFbq('track', 'Lead');
+export function trackMetaLead(userData?: CapiClientUserData) {
+  const eventId = generateMetaEventId('lead');
+  callFbq('track', 'Lead', {}, { eventID: eventId });
+  void sendCapiEvent('Lead', { eventId, userData });
 }
 
 export function trackMetaContact() {
-  callFbq('track', 'Contact');
+  const eventId = generateMetaEventId('contact');
+  callFbq('track', 'Contact', {}, { eventID: eventId });
+  void sendCapiEvent('Contact', { eventId });
 }
 
 export function trackMetaPricingCTA(packageId: string) {
-  callFbq('trackCustom', 'ClickPricingCTA', { package: packageId });
+  const eventId = generateMetaEventId('pricing');
+  const customData = { package: packageId };
+  callFbq('trackCustom', 'ClickPricingCTA', customData, { eventID: eventId });
+  void sendCapiEvent('ClickPricingCTA', { eventId, customData });
 }
 
 export function trackMetaDiscussProject() {
-  callFbq('trackCustom', 'ClickDiscussProject');
+  const eventId = generateMetaEventId('discuss');
+  callFbq('trackCustom', 'ClickDiscussProject', {}, { eventID: eventId });
+  void sendCapiEvent('ClickDiscussProject', { eventId });
 }

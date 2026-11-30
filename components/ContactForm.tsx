@@ -222,7 +222,7 @@ const ContactForm: React.FC = () => {
       const data = await apiResponse.json().catch(() => null);
 
       if (apiResponse.ok && data?.success) {
-        trackMetaLead();
+        trackMetaLead({ email: formData.email.trim() });
         setSubmitStatus('success');
         setStatusMessage(
           data.message || "Message sent successfully. We'll get back to you soon."

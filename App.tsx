@@ -92,10 +92,7 @@ const App: React.FC = () => {
       const pathname = window.location.pathname || '/';
       const currentUrl = `${pathname}${window.location.search}${window.location.hash}`;
 
-      if (lastTrackedUrlRef.current === null) {
-        // Initial PageView is already fired by the Meta Pixel base code in index.html
-        lastTrackedUrlRef.current = currentUrl;
-      } else if (lastTrackedUrlRef.current !== currentUrl) {
+      if (lastTrackedUrlRef.current !== currentUrl) {
         lastTrackedUrlRef.current = currentUrl;
         trackMetaPageView();
       }

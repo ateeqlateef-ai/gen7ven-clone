@@ -2,6 +2,7 @@ import express, { Request, Response } from "express";
 import path from "path";
 import { createServer as createViteServer } from "vite";
 import nodemailer from "nodemailer";
+import { extractRequestMeta, forwardMetaCapiEvent } from "./api/capi";
 
 function escapeHtml(str: string): string {
   return String(str)
@@ -257,6 +258,12 @@ Reply directly to this email to contact the prospective client.
         error: "We encountered an issue transmitting your message via SMTP. Please check SMTP settings or email us directly at contact@novexasolutions.uk."
       });
     }
+  });
+
+  // Meta Conversions API (CAPI) forwarding endpoint
+  app.post("/api/capi", async (req: Request, res: Response) => {
+    const result = await forwardMetaCapiEvent(req.body, extractRequestMeta(req));
+    return res.status(result.statusCode).json(result.body);
   });
 
   // Vite middleware for development vs static build in production
