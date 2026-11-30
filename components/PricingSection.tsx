@@ -1,6 +1,7 @@
 import React from 'react';
 import { Check, Sparkles, ArrowRight, ShieldCheck, Zap } from 'lucide-react';
 import { navigate } from '../utils/navigation';
+import { trackMetaPricingCTA, trackMetaDiscussProject } from '../utils/metaPixel';
 
 export interface PricingPackage {
   id: string;
@@ -144,6 +145,7 @@ export const PRICING_PACKAGES: PricingPackage[] = [
 
 const PricingSection: React.FC<PricingSectionProps> = ({ isFullPage = false }) => {
   const handlePackageSelect = (packageParam: string, e: React.MouseEvent<HTMLAnchorElement>) => {
+    trackMetaPricingCTA(packageParam);
     if (!e.ctrlKey && !e.metaKey && !e.shiftKey) {
       e.preventDefault();
       navigate(`/contact?package=${encodeURIComponent(packageParam)}`);
@@ -151,6 +153,7 @@ const PricingSection: React.FC<PricingSectionProps> = ({ isFullPage = false }) =
   };
 
   const handleGeneralConsultation = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    trackMetaDiscussProject();
     if (!e.ctrlKey && !e.metaKey && !e.shiftKey) {
       e.preventDefault();
       navigate('/contact');

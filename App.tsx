@@ -1,4 +1,4 @@
-import React, { Component, useState, useEffect } from 'react';
+import React, { Component, useState, useEffect, useRef } from 'react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Hero from './components/Hero';
@@ -16,6 +16,7 @@ import { SITE_INFO } from './data/siteData';
 import { PageType } from './types';
 import { getPageFromPath, navigate } from './utils/navigation';
 import { updatePageSEO } from './utils/seo';
+import { trackMetaPageView, trackMetaContact } from './utils/metaPixel';
 import { Shield, Sparkles, Code2, Globe, Cpu } from 'lucide-react';
 
 interface ErrorBoundaryProps {
@@ -77,6 +78,8 @@ const App: React.FC = () => {
     return 'HOME';
   });
 
+  const lastTrackedUrlRef = useRef<string | null>(null);
+
   useEffect(() => {
     const handleRoute = () => {
       const hash = window.location.hash || '';
@@ -87,6 +90,16 @@ const App: React.FC = () => {
       }
 
       const pathname = window.location.pathname || '/';
+      const currentUrl = `${pathname}${window.location.search}${window.location.hash}`;
+
+      if (lastTrackedUrlRef.current === null) {
+        // Initial PageView is already fired by the Meta Pixel base code in index.html
+        lastTrackedUrlRef.current = currentUrl;
+      } else if (lastTrackedUrlRef.current !== currentUrl) {
+        lastTrackedUrlRef.current = currentUrl;
+        trackMetaPageView();
+      }
+
       setCurrentPage(getPageFromPath(pathname));
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
@@ -95,15 +108,25 @@ const App: React.FC = () => {
     window.addEventListener('popstate', handleRoute);
     window.addEventListener('hashchange', handleRoute);
 
-    // Global click interceptor for clean internal links
+    // Global click interceptor for clean internal links and Meta Contact click tracking
     const handleAnchorClick = (e: MouseEvent) => {
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) {
-        return;
-      }
       const target = (e.target as HTMLElement).closest('a');
       if (!target) return;
       const href = target.getAttribute('href');
       if (!href) return;
+
+      const lowerHref = href.toLowerCase();
+      if (
+        lowerHref.startsWith('mailto:') ||
+        lowerHref.includes('wa.me/') ||
+        lowerHref.includes('whatsapp.com')
+      ) {
+        trackMetaContact();
+      }
+
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) {
+        return;
+      }
 
       // Ignore external links, mailto, tel, javascript, API routes, or protocol-relative links
       if (

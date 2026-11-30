@@ -3,6 +3,7 @@ import { Mail, Send, CheckCircle2, AlertCircle, RefreshCw, Clock, Globe, ShieldC
 import CustomDropdown from './CustomDropdown';
 import { SITE_INFO } from '../data/siteData';
 import { ContactFormData } from '../types';
+import { trackMetaLead } from '../utils/metaPixel';
 
 const SERVICE_OPTIONS = [
   'UI/UX Design',
@@ -221,6 +222,7 @@ const ContactForm: React.FC = () => {
       const data = await apiResponse.json().catch(() => null);
 
       if (apiResponse.ok && data?.success) {
+        trackMetaLead();
         setSubmitStatus('success');
         setStatusMessage(
           data.message || "Message sent successfully. We'll get back to you soon."
