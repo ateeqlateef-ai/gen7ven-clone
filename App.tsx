@@ -331,31 +331,33 @@ const App: React.FC = () => {
         )}
 
         {currentPage === 'CONTACT' && (
-          <div className="animate-fade-in pt-8 pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-            <header className="max-w-4xl mx-auto text-center py-10 md:py-16">
-              {/* Semantic Breadcrumb Navigation */}
-              <nav aria-label="Breadcrumb" className="mb-5 flex items-center justify-center gap-2 text-xs font-medium text-slate-500">
-                <a href="/" className="hover:text-blue-600 transition-colors">Home</a>
-                <span className="text-slate-300" aria-hidden="true">/</span>
-                <span className="text-slate-900 font-semibold" aria-current="page">Contact</span>
-              </nav>
+          <div className="animate-fade-in bg-gradient-to-b from-[#F5FAFF] via-white to-white pt-6 pb-24">
+            <div className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+              <header className="max-w-4xl mx-auto text-center py-6 md:py-10">
+                {/* Semantic Breadcrumb Navigation */}
+                <nav aria-label="Breadcrumb" className="mb-4 flex items-center justify-center gap-2 text-xs font-medium text-slate-500">
+                  <a href="/" className="hover:text-blue-600 transition-colors">Home</a>
+                  <span className="text-slate-300" aria-hidden="true">/</span>
+                  <span className="text-slate-900 font-semibold" aria-current="page">Contact</span>
+                </nav>
 
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-100 text-blue-600 text-xs font-bold uppercase tracking-widest mb-4">
-                <Shield className="w-3.5 h-3.5" />
-                <span>Direct Inquiries</span>
-              </span>
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-slate-900 tracking-tight leading-tight font-display">
-                Initiate Your Project Scoping
-              </h1>
-              <p className="mt-4 text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto font-normal">
-                Tell us about your digital product requirements. Submissions are reviewed directly by our leadership team and delivered to <span className="text-blue-600 font-semibold">{SITE_INFO.email}</span>.
-              </p>
-            </header>
+                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-blue-600 text-xs font-bold uppercase tracking-widest mb-3">
+                  <Shield className="w-3.5 h-3.5" />
+                  <span>Direct Inquiries</span>
+                </span>
+                <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight font-display">
+                  Initiate Your Project Scoping
+                </h1>
+                <p className="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto font-normal">
+                  Tell us about your digital product requirements using the form below. Submissions are reviewed directly by our leadership team and delivered to <span className="text-blue-600 font-semibold">{SITE_INFO.email}</span>.
+                </p>
+              </header>
 
-            <ContactForm />
+              <ContactForm />
 
-            <div className="mt-16 pt-12 border-t border-slate-200">
-              <PricingSection isFullPage={true} />
+              <div className="mt-16 pt-12 border-t border-slate-200">
+                <PricingSection isFullPage={true} />
+              </div>
             </div>
           </div>
         )}

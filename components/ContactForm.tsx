@@ -267,26 +267,26 @@ const ContactForm: React.FC = () => {
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 text-left">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start text-left">
       
-      {/* Contact Details & Agency Info Card */}
-      <div className="lg:col-span-5 space-y-8">
+      {/* Contact Details & Agency Info Card (Appears second on mobile so form is immediately visible) */}
+      <div className="lg:col-span-5 order-2 lg:order-1 space-y-6">
         <div>
-          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 border border-sky-100 text-blue-600 text-xs font-bold uppercase tracking-widest mb-3">
+          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-blue-600 text-xs font-bold uppercase tracking-widest mb-3">
             Direct Technical Scoping
           </span>
-          <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight font-display">
+          <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight leading-tight font-display">
             Let's Discuss Your Project Goals
           </h2>
-          <p className="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed font-normal">
-            Fill in your project requirements below. Our technical leads and design directors will review your brief and respond with an actionable timeline and initial scope proposal.
+          <p className="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed font-normal">
+            Fill in your project requirements in the form. Our technical leads and design directors will review your brief and respond with an actionable timeline and initial scope proposal.
           </p>
         </div>
 
         {/* Info Cards */}
         <div className="space-y-4">
-          <div className="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs flex items-start gap-4">
-            <div className="w-10 h-10 rounded-xl bg-sky-50 border border-sky-100 text-blue-600 flex items-center justify-center shrink-0">
+          <div className="p-5 rounded-2xl bg-white border border-blue-200/80 hover:border-blue-400 shadow-sm transition-colors flex items-start gap-4">
+            <div className="w-10 h-10 rounded-xl bg-sky-50 border border-sky-200 text-blue-600 flex items-center justify-center shrink-0">
               <Mail className="w-5 h-5" />
             </div>
             <div>
@@ -305,8 +305,8 @@ const ContactForm: React.FC = () => {
             </div>
           </div>
 
-          <div className="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs flex items-start gap-4">
-            <div className="w-10 h-10 rounded-xl bg-sky-50 border border-sky-100 text-sky-600 flex items-center justify-center shrink-0">
+          <div className="p-5 rounded-2xl bg-white border border-blue-200/80 hover:border-blue-400 shadow-sm transition-colors flex items-start gap-4">
+            <div className="w-10 h-10 rounded-xl bg-sky-50 border border-sky-200 text-sky-600 flex items-center justify-center shrink-0">
               <Globe className="w-5 h-5" />
             </div>
             <div>
@@ -322,8 +322,8 @@ const ContactForm: React.FC = () => {
             </div>
           </div>
 
-          <div className="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs flex items-start gap-4">
-            <div className="w-10 h-10 rounded-xl bg-sky-50 border border-sky-100 text-indigo-600 flex items-center justify-center shrink-0">
+          <div className="p-5 rounded-2xl bg-white border border-blue-200/80 hover:border-blue-400 shadow-sm transition-colors flex items-start gap-4">
+            <div className="w-10 h-10 rounded-xl bg-sky-50 border border-sky-200 text-indigo-600 flex items-center justify-center shrink-0">
               <Clock className="w-5 h-5" />
             </div>
             <div>
@@ -341,19 +341,22 @@ const ContactForm: React.FC = () => {
         </div>
 
         {/* Security & Confidentiality Guarantee */}
-        <div className="p-4 rounded-xl bg-[#F5FAFF] border border-sky-100 text-xs text-slate-600 flex items-center gap-3">
+        <div className="p-4 rounded-xl bg-sky-50/80 border border-sky-200 text-xs text-slate-700 flex items-center gap-3">
           <ShieldCheck className="w-5 h-5 text-blue-600 shrink-0" />
           <span>Non-Disclosure & Confidentiality: All inquiries and architecture briefs are kept strictly confidential under UK standard NDA protocols.</span>
         </div>
       </div>
 
-      {/* Main Form Container */}
-      <div className="lg:col-span-7">
-        <div className="p-6 sm:p-10 rounded-2xl bg-white border border-slate-200/90 shadow-sm relative">
+      {/* Main Form Container (Prominent Colored Border & Immediate Visibility) */}
+      <div className="lg:col-span-7 order-1 lg:order-2">
+        <div className="rounded-2xl bg-white border-2 border-blue-600 ring-4 ring-blue-100/80 shadow-xl shadow-blue-900/10 overflow-hidden relative">
           
+          {/* Distinct Branded Top Accent Bar & Header Strip */}
+          <div className="h-1.5 w-full bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600" aria-hidden="true" />
+
           {submitStatus === 'success' ? (
-            <div className="py-10 px-4 text-center space-y-6 animate-fade-in" id="contact-success-container">
-              <div className="w-16 h-16 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center mx-auto shadow-xs">
+            <div className="p-6 sm:p-10 py-12 text-center space-y-6 animate-fade-in" id="contact-success-container">
+              <div className="w-16 h-16 rounded-full bg-emerald-50 border-2 border-emerald-200 text-emerald-600 flex items-center justify-center mx-auto shadow-sm">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
 
@@ -401,256 +404,264 @@ const ContactForm: React.FC = () => {
               noValidate
               id="project-consultation-form"
             >
-              <div className="border-b border-slate-100 pb-4 mb-6">
-                <h3 className="text-xl font-bold text-slate-900 tracking-tight font-display">
-                  Project Consultation Form
-                </h3>
-                <p className="text-slate-500 text-xs mt-1">
-                  Fields marked with <span className="text-blue-600 font-bold">*</span> are required for scoping.
-                </p>
+              {/* Clearly Framed Form Header */}
+              <div className="bg-gradient-to-r from-[#EFF6FF] via-[#F0F9FF] to-[#EFF6FF] border-b-2 border-blue-100 px-6 sm:px-9 py-5 flex items-center justify-between gap-4">
+                <div>
+                  <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight font-display">
+                    Project Consultation Form
+                  </h3>
+                  <p className="text-slate-600 text-xs sm:text-sm mt-1">
+                    Fields marked with <span className="text-blue-600 font-bold">*</span> are required for scoping.
+                  </p>
+                </div>
+                <div className="hidden sm:flex w-11 h-11 rounded-xl bg-white border border-blue-200 text-blue-600 items-center justify-center shrink-0 shadow-sm">
+                  <Send className="w-5 h-5" />
+                </div>
               </div>
 
-              {selectedPackage ? (
-                <div 
-                  id="selected-package-badge" 
-                  className="mb-6 p-4 rounded-xl bg-sky-50 border border-sky-200 text-slate-800 text-xs flex items-center justify-between gap-3 animate-fade-in"
-                >
-                  <div className="flex items-center gap-2.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-blue-600 shrink-0" aria-hidden="true" />
-                    <div>
-                      <span className="text-slate-500 font-semibold uppercase tracking-wider text-[10px] block">
-                        Selected Package
+              <div className="p-6 sm:p-9">
+                {selectedPackage ? (
+                  <div 
+                    id="selected-package-badge" 
+                    className="mb-6 p-4 rounded-xl bg-sky-50 border-2 border-blue-200 text-slate-800 text-xs flex items-center justify-between gap-3 animate-fade-in"
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" aria-hidden="true" />
+                      <div>
+                        <span className="text-slate-500 font-semibold uppercase tracking-wider text-[10px] block">
+                          Selected Package
+                        </span>
+                        <span className="font-bold text-slate-900 text-sm">{selectedPackage.name}</span>
+                        <span className="text-blue-700 font-bold ml-2">({selectedPackage.price})</span>
+                        <span className="text-slate-500 text-xs ml-2 hidden sm:inline">• {selectedPackage.scope}</span>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedPackage(null)}
+                      className="text-slate-600 hover:text-blue-700 text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:border-blue-400 transition-colors shrink-0 cursor-pointer"
+                      title="Clear selected package"
+                    >
+                      Change
+                    </button>
+                  </div>
+                ) : (
+                  <div className="mb-6 p-4 rounded-xl bg-[#F8FAFF] border border-blue-200/80 text-xs">
+                    <div className="flex items-center justify-between mb-2.5">
+                      <span className="font-bold text-slate-700 uppercase tracking-wider text-[10px]">
+                        Select Package (Optional):
                       </span>
-                      <span className="font-bold text-slate-900 text-sm">{selectedPackage.name}</span>
-                      <span className="text-blue-700 font-bold ml-2">({selectedPackage.price})</span>
-                      <span className="text-slate-500 text-xs ml-2 hidden sm:inline">• {selectedPackage.scope}</span>
+                      <a href="/pricing" className="text-blue-600 hover:underline font-semibold text-[11px]">
+                        Compare Packages →
+                      </a>
+                    </div>
+                    <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                      {[
+                        { id: 'audit', name: 'Audit', price: '$499', badge: 'New' },
+                        { id: 'launch', name: 'Launch', price: '$799' },
+                        { id: 'business', name: 'Business', price: '$1,799', badge: 'Popular' },
+                        { id: 'professional', name: 'Professional', price: '$3,499' },
+                        { id: 'custom', name: 'Custom', price: 'Quote' }
+                      ].map(pkg => (
+                        <button
+                          key={pkg.id}
+                          type="button"
+                          onClick={() => handleSelectPackage(pkg.id)}
+                          className="p-2.5 bg-white hover:bg-sky-50 border border-slate-300 hover:border-blue-500 rounded-lg text-slate-800 text-left transition-all cursor-pointer shadow-sm"
+                        >
+                          <div className="flex items-center justify-between">
+                            <span className="font-bold text-[11px] text-slate-900">{pkg.name}</span>
+                            {pkg.badge && (
+                              <span className={`text-[9px] font-bold px-1 py-0.5 rounded ${pkg.badge === 'Popular' ? 'bg-blue-100 text-blue-700' : 'bg-emerald-100 text-emerald-700'}`}>
+                                {pkg.badge}
+                              </span>
+                            )}
+                          </div>
+                          <span className="text-[11px] font-bold text-blue-700 block mt-0.5">{pkg.price}</span>
+                        </button>
+                      ))}
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedPackage(null)}
-                    className="text-slate-400 hover:text-slate-700 text-xs font-semibold px-2 py-1 rounded bg-white border border-slate-200 transition-colors shrink-0 cursor-pointer"
-                    title="Clear selected package"
+                )}
+
+                {submitStatus === 'error' && (
+                  <div 
+                    id="contact-error-alert"
+                    className="mb-6 p-4 rounded-xl bg-rose-50 border-2 border-rose-200 text-rose-800 text-xs flex items-start gap-3 animate-fade-in"
                   >
-                    Change
-                  </button>
-                </div>
-              ) : (
-                <div className="mb-6 p-3.5 rounded-xl bg-slate-50 border border-slate-200/90 text-xs">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="font-bold text-slate-700 uppercase tracking-wider text-[10px]">
-                      Select Package (Optional):
-                    </span>
-                    <a href="/pricing" className="text-blue-600 hover:underline font-semibold text-[11px]">
-                      Compare Packages →
-                    </a>
+                    <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                    <div>
+                      <span className="font-bold block mb-0.5">Submission Error:</span>
+                      <span>{statusMessage}</span>
+                    </div>
                   </div>
-                  <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
-                    {[
-                      { id: 'audit', name: 'Audit', price: '$499', badge: 'New' },
-                      { id: 'launch', name: 'Launch', price: '$799' },
-                      { id: 'business', name: 'Business', price: '$1,799', badge: 'Popular' },
-                      { id: 'professional', name: 'Professional', price: '$3,499' },
-                      { id: 'custom', name: 'Custom', price: 'Quote' }
-                    ].map(pkg => (
-                      <button
-                        key={pkg.id}
-                        type="button"
-                        onClick={() => handleSelectPackage(pkg.id)}
-                        className="p-2 bg-white hover:bg-sky-50 border border-slate-200 hover:border-blue-400 rounded-lg text-slate-800 text-left transition-all cursor-pointer shadow-2xs"
-                      >
-                        <div className="flex items-center justify-between">
-                          <span className="font-bold text-[11px] text-slate-900">{pkg.name}</span>
-                          {pkg.badge && (
-                            <span className={`text-[9px] font-bold px-1 py-0.2 rounded ${pkg.badge === 'Popular' ? 'bg-blue-100 text-blue-700' : 'bg-emerald-100 text-emerald-700'}`}>
-                              {pkg.badge}
-                            </span>
-                          )}
-                        </div>
-                        <span className="text-[11px] font-bold text-blue-700 block mt-0.5">{pkg.price}</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
+                )}
 
-              {submitStatus === 'error' && (
-                <div 
-                  id="contact-error-alert"
-                  className="mb-6 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-start gap-3 animate-fade-in"
-                >
-                  <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
+                  {/* Full Name */}
                   <div>
-                    <span className="font-bold block mb-0.5">Submission Error:</span>
-                    <span>{statusMessage}</span>
+                    <label htmlFor="fullName" className="block text-xs font-bold text-slate-800 mb-2">
+                      Full Name <span className="text-blue-600">*</span>
+                    </label>
+                    <input
+                      id="fullName"
+                      name="fullName"
+                      type="text"
+                      required
+                      value={formData.fullName}
+                      onChange={(e) => {
+                        setFormData({ ...formData, fullName: e.target.value });
+                        if (errors.fullName) setErrors({ ...errors, fullName: undefined });
+                      }}
+                      placeholder="e.g. Alex Morgan"
+                      className={`w-full bg-[#F8FAFC] hover:bg-white focus:bg-white border-2 ${
+                        errors.fullName ? 'border-rose-500 ring-4 ring-rose-500/15' : 'border-slate-300 hover:border-blue-400 focus:border-blue-600'
+                      } rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-500 focus:outline-none focus:ring-4 focus:ring-blue-500/15 transition-all shadow-sm`}
+                    />
+                    {errors.fullName && (
+                      <p className="mt-1.5 text-xs text-rose-600 font-medium flex items-center gap-1">
+                        <AlertCircle className="w-3.5 h-3.5" />
+                        <span>{errors.fullName}</span>
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Email Address */}
+                  <div>
+                    <label htmlFor="email" className="block text-xs font-bold text-slate-800 mb-2">
+                      Work Email <span className="text-blue-600">*</span>
+                    </label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      required
+                      value={formData.email}
+                      onChange={(e) => {
+                        setFormData({ ...formData, email: e.target.value });
+                        if (errors.email) setErrors({ ...errors, email: undefined });
+                      }}
+                      placeholder="alex@company.com"
+                      className={`w-full bg-[#F8FAFC] hover:bg-white focus:bg-white border-2 ${
+                        errors.email ? 'border-rose-500 ring-4 ring-rose-500/15' : 'border-slate-300 hover:border-blue-400 focus:border-blue-600'
+                      } rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-500 focus:outline-none focus:ring-4 focus:ring-blue-500/15 transition-all shadow-sm`}
+                    />
+                    {errors.email && (
+                      <p className="mt-1.5 text-xs text-rose-600 font-medium flex items-center gap-1">
+                        <AlertCircle className="w-3.5 h-3.5" />
+                        <span>{errors.email}</span>
+                      </p>
+                    )}
                   </div>
                 </div>
-              )}
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
-                {/* Full Name */}
-                <div>
-                  <label htmlFor="fullName" className="block text-xs font-bold text-slate-700 mb-2">
-                    Full Name <span className="text-blue-600">*</span>
-                  </label>
-                  <input
-                    id="fullName"
-                    name="fullName"
-                    type="text"
-                    required
-                    value={formData.fullName}
-                    onChange={(e) => {
-                      setFormData({ ...formData, fullName: e.target.value });
-                      if (errors.fullName) setErrors({ ...errors, fullName: undefined });
-                    }}
-                    placeholder="e.g. Alex Morgan"
-                    className={`w-full bg-white border ${
-                      errors.fullName ? 'border-rose-500 ring-2 ring-rose-500/10' : 'border-slate-200 hover:border-slate-300 focus:border-blue-600'
-                    } rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all shadow-2xs`}
-                  />
-                  {errors.fullName && (
-                    <p className="mt-1.5 text-xs text-rose-600 font-medium flex items-center gap-1">
-                      <AlertCircle className="w-3.5 h-3.5" />
-                      <span>{errors.fullName}</span>
-                    </p>
-                  )}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-2">
+                  {/* Company Name (Optional) */}
+                  <div>
+                    <label htmlFor="company" className="block text-xs font-bold text-slate-800 mb-2">
+                      Company / Organization <span className="text-slate-500 font-normal text-[11px]">(Optional)</span>
+                    </label>
+                    <input
+                      id="company"
+                      name="company"
+                      type="text"
+                      value={formData.company}
+                      onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                      placeholder="e.g. Apex Dynamics Ltd"
+                      className="w-full bg-[#F8FAFC] hover:bg-white focus:bg-white border-2 border-slate-300 hover:border-blue-400 focus:border-blue-600 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-500 focus:outline-none focus:ring-4 focus:ring-blue-500/15 transition-all shadow-sm"
+                    />
+                  </div>
+
+                  {/* Estimated Budget (Optional) */}
+                  <div>
+                    <CustomDropdown
+                      id="budget"
+                      label="Estimated Budget (Optional)"
+                      options={BUDGET_OPTIONS}
+                      value={formData.budget}
+                      onChange={(val) => setFormData({ ...formData, budget: val })}
+                      placeholder="Select budget range"
+                    />
+                  </div>
                 </div>
 
-                {/* Email Address */}
-                <div>
-                  <label htmlFor="email" className="block text-xs font-bold text-slate-700 mb-2">
-                    Work Email <span className="text-blue-600">*</span>
-                  </label>
-                  <input
-                    id="email"
-                    name="email"
-                    type="email"
-                    required
-                    value={formData.email}
-                    onChange={(e) => {
-                      setFormData({ ...formData, email: e.target.value });
-                      if (errors.email) setErrors({ ...errors, email: undefined });
-                    }}
-                    placeholder="alex@company.com"
-                    className={`w-full bg-white border ${
-                      errors.email ? 'border-rose-500 ring-2 ring-rose-500/10' : 'border-slate-200 hover:border-slate-300 focus:border-blue-600'
-                    } rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all shadow-2xs`}
-                  />
-                  {errors.email && (
-                    <p className="mt-1.5 text-xs text-rose-600 font-medium flex items-center gap-1">
-                      <AlertCircle className="w-3.5 h-3.5" />
-                      <span>{errors.email}</span>
-                    </p>
-                  )}
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-2">
-                {/* Company Name (Optional) */}
-                <div>
-                  <label htmlFor="company" className="block text-xs font-bold text-slate-700 mb-2">
-                    Company / Organization <span className="text-slate-400 font-normal text-[11px]">(Optional)</span>
-                  </label>
-                  <input
-                    id="company"
-                    name="company"
-                    type="text"
-                    value={formData.company}
-                    onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                    placeholder="e.g. Apex Dynamics Ltd"
-                    className="w-full bg-white border border-slate-200 hover:border-slate-300 focus:border-blue-600 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all shadow-2xs"
-                  />
-                </div>
-
-                {/* Estimated Budget (Optional) */}
-                <div>
+                {/* Service Selection */}
+                <div className="mb-2">
                   <CustomDropdown
-                    id="budget"
-                    label="Estimated Budget (Optional)"
-                    options={BUDGET_OPTIONS}
-                    value={formData.budget}
-                    onChange={(val) => setFormData({ ...formData, budget: val })}
-                    placeholder="Select budget range"
+                    id="service"
+                    label="Service of Interest *"
+                    options={SERVICE_OPTIONS}
+                    value={formData.service}
+                    onChange={(val) => {
+                      setFormData({ ...formData, service: val });
+                      if (errors.service) setErrors({ ...errors, service: undefined });
+                    }}
+                    error={errors.service}
+                    placeholder="Select one of the 6 core services"
                   />
                 </div>
-              </div>
 
-              {/* Service Selection */}
-              <div className="mb-2">
-                <CustomDropdown
-                  id="service"
-                  label="Service of Interest *"
-                  options={SERVICE_OPTIONS}
-                  value={formData.service}
-                  onChange={(val) => {
-                    setFormData({ ...formData, service: val });
-                    if (errors.service) setErrors({ ...errors, service: undefined });
-                  }}
-                  error={errors.service}
-                  placeholder="Select one of the 6 core services"
-                />
-              </div>
+                {/* Message / Project Outline */}
+                <div className="mb-6">
+                  <label htmlFor="message" className="block text-xs font-bold text-slate-800 mb-2">
+                    Project Outline & Objectives <span className="text-blue-600">*</span>
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows={4}
+                    required
+                    value={formData.message}
+                    onChange={(e) => {
+                      setFormData({ ...formData, message: e.target.value });
+                      if (errors.message) setErrors({ ...errors, message: undefined });
+                    }}
+                    placeholder="Describe your project, desired deliverables, target timeline, or technical challenges..."
+                    className={`w-full bg-[#F8FAFC] hover:bg-white focus:bg-white border-2 ${
+                      errors.message ? 'border-rose-500 ring-4 ring-rose-500/15' : 'border-slate-300 hover:border-blue-400 focus:border-blue-600'
+                    } rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-500 focus:outline-none focus:ring-4 focus:ring-blue-500/15 transition-all shadow-sm`}
+                  />
+                  {errors.message && (
+                    <p className="mt-1.5 text-xs text-rose-600 font-medium flex items-center gap-1">
+                      <AlertCircle className="w-3.5 h-3.5" />
+                      <span>{errors.message}</span>
+                    </p>
+                  )}
+                </div>
 
-              {/* Message / Project Outline */}
-              <div className="mb-6">
-                <label htmlFor="message" className="block text-xs font-bold text-slate-700 mb-2">
-                  Project Outline & Objectives <span className="text-blue-600">*</span>
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  rows={4}
-                  required
-                  value={formData.message}
-                  onChange={(e) => {
-                    setFormData({ ...formData, message: e.target.value });
-                    if (errors.message) setErrors({ ...errors, message: undefined });
+                {/* Submit Button */}
+                <button
+                  type="button"
+                  id="contact-form-submit-button"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    handleSubmit(e);
                   }}
-                  placeholder="Describe your project, desired deliverables, target timeline, or technical challenges..."
-                  className={`w-full bg-white border ${
-                    errors.message ? 'border-rose-500 ring-2 ring-rose-500/10' : 'border-slate-200 hover:border-slate-300 focus:border-blue-600'
-                  } rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all shadow-2xs`}
-                />
-                {errors.message && (
-                  <p className="mt-1.5 text-xs text-rose-600 font-medium flex items-center gap-1">
-                    <AlertCircle className="w-3.5 h-3.5" />
-                    <span>{errors.message}</span>
+                  disabled={isSubmitting}
+                  className="w-full py-4 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 disabled:bg-blue-300 disabled:cursor-not-allowed text-white font-bold text-sm rounded-xl transition-all shadow-md hover:shadow-lg hover:shadow-blue-600/25 flex items-center justify-center gap-2 group uppercase tracking-wider cursor-pointer"
+                >
+                  {isSubmitting ? (
+                    <>
+                      <RefreshCw className="w-4 h-4 animate-spin text-white" />
+                      <span>Sending Message...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Send Inquiry</span>
+                      <Send className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </>
+                  )}
+                </button>
+
+                <div className="mt-4 text-center">
+                  <p className="text-xs text-slate-500">
+                    Prefer direct email? Reach us at{' '}
+                    <a href={`mailto:${SITE_INFO.email}`} className="text-blue-600 hover:underline font-semibold">
+                      {SITE_INFO.email}
+                    </a>
                   </p>
-                )}
-              </div>
-
-              {/* Submit Button */}
-              <button
-                type="button"
-                id="contact-form-submit-button"
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  handleSubmit(e);
-                }}
-                disabled={isSubmitting}
-                className="w-full py-4 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 disabled:bg-blue-300 disabled:cursor-not-allowed text-white font-bold text-sm rounded-xl transition-all shadow-md hover:shadow-lg hover:shadow-blue-600/20 flex items-center justify-center gap-2 group uppercase tracking-wider cursor-pointer"
-              >
-                {isSubmitting ? (
-                  <>
-                    <RefreshCw className="w-4 h-4 animate-spin text-white" />
-                    <span>Sending Message...</span>
-                  </>
-                ) : (
-                  <>
-                    <span>Dispatch Inquiry to Novexa Solutions</span>
-                    <Send className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </>
-                )}
-              </button>
-
-              <div className="mt-4 text-center">
-                <p className="text-xs text-slate-500">
-                  Prefer direct email? Reach us at{' '}
-                  <a href={`mailto:${SITE_INFO.email}`} className="text-blue-600 hover:underline font-semibold">
-                    {SITE_INFO.email}
-                  </a>
-                </p>
+                </div>
               </div>
             </form>
           )}

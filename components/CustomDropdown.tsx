@@ -55,20 +55,22 @@ const CustomDropdown: React.FC<CustomDropdownProps> = ({
           aria-haspopup="listbox"
           aria-expanded={isOpen}
           onClick={() => setIsOpen(!isOpen)}
-          className={`w-full bg-white border ${
+          className={`w-full bg-[#F8FAFC] hover:bg-white focus:bg-white border-2 ${
             error 
-              ? 'border-rose-500 ring-2 ring-rose-500/10' 
-              : 'border-slate-200 hover:border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20'
-          } rounded-xl px-4 py-3 text-left flex justify-between items-center focus:outline-none transition-all duration-200 shadow-2xs group`}
+              ? 'border-rose-500 ring-4 ring-rose-500/15' 
+              : isOpen
+                ? 'bg-white border-blue-600 ring-4 ring-blue-500/15'
+                : 'border-slate-300 hover:border-blue-400 focus:border-blue-600 focus:ring-4 focus:ring-blue-500/15'
+          } rounded-xl px-4 py-3 text-left flex justify-between items-center focus:outline-none transition-all duration-200 shadow-sm group`}
         >
-          <span className={`text-sm ${!isSelected ? "text-slate-400" : "text-slate-900 font-medium"}`}>
+          <span className={`text-sm ${!isSelected ? "text-slate-500" : "text-slate-900 font-semibold"}`}>
             {isSelected ? value : placeholder}
           </span>
-          <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${isOpen ? 'rotate-180 text-blue-600' : 'group-hover:text-slate-600'}`} />
+          <ChevronDown className={`w-4 h-4 text-slate-500 transition-transform duration-200 ${isOpen ? 'rotate-180 text-blue-600' : 'group-hover:text-blue-600'}`} />
         </button>
 
         {isOpen && (
-          <div className="absolute z-[110] w-full mt-2 bg-white border border-slate-200 rounded-xl shadow-xl overflow-hidden animate-fade-in duration-150">
+          <div className="absolute z-[110] w-full mt-2 bg-white border-2 border-blue-200 rounded-xl shadow-xl overflow-hidden animate-fade-in duration-150">
             <div className="max-h-60 overflow-y-auto p-1.5 space-y-1">
               {options.map((option, index) => (
                 <button
