@@ -40,7 +40,9 @@ export const PRICING_PACKAGES: PricingPackage[] = [
       'Mobile & tablet optimization',
       'Social media integration',
       'Basic performance optimization',
-      '1 revision round'
+      '1 revision round',
+      '.com Domain (1 Year)',
+      'Unlimited Hosting (1 Year)'
     ],
     ctaText: 'GET STARTED',
     packageParam: 'launch',
