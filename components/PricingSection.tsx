@@ -29,7 +29,7 @@ export const PRICING_PACKAGES: PricingPackage[] = [
     id: 'launch',
     name: 'LAUNCH',
     bestFor: 'Small businesses & new brands',
-    discountedPrice: '$799',
+    discountedPrice: '£649',
     billingPeriod: '/ project',
     features: [
       'Professional responsive website',
@@ -54,7 +54,7 @@ export const PRICING_PACKAGES: PricingPackage[] = [
     name: 'BUSINESS',
     badge: 'MOST POPULAR',
     bestFor: 'Growing & established businesses',
-    discountedPrice: '$1,799',
+    discountedPrice: '£1,399',
     billingPeriod: '/ project',
     features: [
       'Everything in Launch',
@@ -76,7 +76,7 @@ export const PRICING_PACKAGES: PricingPackage[] = [
     id: 'professional',
     name: 'PROFESSIONAL',
     bestFor: 'Businesses ready to scale',
-    discountedPrice: '$3,499',
+    discountedPrice: '£2,699',
     billingPeriod: '/ project',
     features: [
       'Everything in Business',
@@ -100,7 +100,7 @@ export const PRICING_PACKAGES: PricingPackage[] = [
     name: 'WEBSITE/APP AUDIT',
     badge: 'NEW',
     bestFor: 'Websites & mobile applications',
-    discountedPrice: '$499',
+    discountedPrice: '£399',
     billingPeriod: '/ audit',
     savings: 'Adjustable against full project',
     description: 'Paid audit of a website or mobile app (performance, SEO, UX) with an actionable report; the audit fee is adjustable against a full project.',

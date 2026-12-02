@@ -51,53 +51,53 @@ const ContactForm: React.FC = () => {
       setSelectedPackage({
         id: 'audit',
         name: 'Website/App Audit',
-        price: '$499',
+        price: '£399',
         scope: 'Performance, SEO & UX Audit'
       });
       setFormData(prev => ({
         ...prev,
         service: prev.service || 'Web Development',
         budget: prev.budget || 'Less than £5,000',
-        message: prev.message || 'I am interested in booking a Website/App Audit ($499, Performance, SEO & UX). Fee adjustable against a full project.'
+        message: prev.message || 'I am interested in booking a Website/App Audit (£399, Performance, SEO & UX). Fee adjustable against a full project.'
       }));
     } else if (pKey === 'launch') {
       setSelectedPackage({
         id: 'launch',
         name: 'Launch Package',
-        price: '$799',
+        price: '£649',
         scope: 'Up to 5 Pages'
       });
       setFormData(prev => ({
         ...prev,
         service: prev.service || 'Web Development',
         budget: prev.budget || 'Less than £5,000',
-        message: prev.message || 'I am interested in getting started with the Launch Package ($799, Up to 5 pages).'
+        message: prev.message || 'I am interested in getting started with the Launch Package (£649, Up to 5 pages).'
       }));
     } else if (pKey === 'business') {
       setSelectedPackage({
         id: 'business',
         name: 'Business Package',
-        price: '$1,799 (Most Popular)',
+        price: '£1,399 (Most Popular)',
         scope: 'Up to 10 Pages'
       });
       setFormData(prev => ({
         ...prev,
         service: prev.service || 'Web Development',
         budget: prev.budget || 'Less than £5,000',
-        message: prev.message || 'I would like to inquire about the Business Package ($1,799, Most Popular, Up to 10 pages).'
+        message: prev.message || 'I would like to inquire about the Business Package (£1,399, Most Popular, Up to 10 pages).'
       }));
     } else if (pKey === 'professional') {
       setSelectedPackage({
         id: 'professional',
         name: 'Professional Package',
-        price: '$3,499',
+        price: '£2,699',
         scope: 'Up to 15 Pages'
       });
       setFormData(prev => ({
         ...prev,
         service: prev.service || 'Web Development',
         budget: prev.budget || 'Less than £5,000',
-        message: prev.message || 'I would like to inquire about the Professional Package ($3,499, Up to 15 pages).'
+        message: prev.message || 'I would like to inquire about the Professional Package (£2,699, Up to 15 pages).'
       }));
     } else if (pKey === 'custom') {
       setSelectedPackage({
@@ -459,10 +459,10 @@ const ContactForm: React.FC = () => {
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
                       {[
-                        { id: 'audit', name: 'Audit', price: '$499', badge: 'New' },
-                        { id: 'launch', name: 'Launch', price: '$799' },
-                        { id: 'business', name: 'Business', price: '$1,799', badge: 'Popular' },
-                        { id: 'professional', name: 'Professional', price: '$3,499' },
+                        { id: 'audit', name: 'Audit', price: '£399', badge: 'New' },
+                        { id: 'launch', name: 'Launch', price: '£649' },
+                        { id: 'business', name: 'Business', price: '£1,399', badge: 'Popular' },
+                        { id: 'professional', name: 'Professional', price: '£2,699' },
                         { id: 'custom', name: 'Custom', price: 'Quote' }
                       ].map(pkg => (
                         <button

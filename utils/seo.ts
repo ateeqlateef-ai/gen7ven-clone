@@ -48,10 +48,10 @@ export const PAGE_SEO: Record<PageType, PageSEOMetadata> = {
   },
   PRICING: {
     title: 'Packages & Pricing | Web Development & Digital Solutions | Novexa Solutions',
-    description: 'Explore transparent pricing packages for web development, UI/UX, mobile apps, and enterprise digital solutions from Novexa Solutions UK. Starting from $499.',
+    description: 'Explore transparent pricing packages for web development, UI/UX, mobile apps, and enterprise digital solutions from Novexa Solutions UK. Starting from £399.',
     canonical: 'https://www.novexasolutions.uk/pricing',
     ogTitle: 'Packages & Pricing | Web Development & Digital Solutions | Novexa Solutions',
-    ogDescription: 'Explore transparent pricing packages for web development, UI/UX, mobile apps, and enterprise digital solutions from Novexa Solutions UK. Starting from $499.',
+    ogDescription: 'Explore transparent pricing packages for web development, UI/UX, mobile apps, and enterprise digital solutions from Novexa Solutions UK. Starting from £399.',
     ogUrl: 'https://www.novexasolutions.uk/pricing',
     breadcrumbs: [
       { name: 'Home', url: 'https://www.novexasolutions.uk/' },
