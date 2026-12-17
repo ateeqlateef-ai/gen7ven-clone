@@ -35,11 +35,11 @@ export const PAGE_SEO: Record<PageType, PageSEOMetadata> = {
     ]
   },
   PORTFOLIO: {
-    title: 'Portfolio | 100 Websites & 12 Android Apps | Novexa Solutions',
-    description: 'Explore Novexa Solutions portfolio featuring 100 delivered websites across 16 industries and 12 published Android applications on Google Play.',
+    title: 'Our Projects & Portfolio | 90+ Android Apps & 110+ Websites | Novexa Solutions',
+    description: 'Explore Novexa Solutions projects: 90+ Android apps published on Google Play, 110+ websites delivered across 16+ categories, and Flutter mobile apps for Android & iOS.',
     canonical: 'https://www.novexasolutions.uk/portfolio',
-    ogTitle: 'Portfolio | 100 Websites & 12 Android Apps | Novexa Solutions',
-    ogDescription: 'Explore Novexa Solutions portfolio featuring 100 delivered websites across 16 industries and 12 published Android applications on Google Play.',
+    ogTitle: 'Our Projects & Portfolio | 90+ Android Apps & 110+ Websites | Novexa Solutions',
+    ogDescription: 'Explore Novexa Solutions projects: 90+ Android apps published on Google Play, 110+ websites delivered across 16+ categories, and Flutter mobile apps for Android & iOS.',
     ogUrl: 'https://www.novexasolutions.uk/portfolio',
     breadcrumbs: [
       { name: 'Home', url: 'https://www.novexasolutions.uk/' },

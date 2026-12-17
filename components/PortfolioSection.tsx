@@ -4,557 +4,425 @@ import {
   Smartphone,
   ExternalLink,
   Search,
-  Layers,
-  CheckCircle2,
   ArrowRight,
-  FileText,
   Mail,
-  Briefcase,
-  Sparkles,
-  Code2,
   X
 } from 'lucide-react';
 import {
   PORTFOLIO_STATS,
-  STUDIO_LEAD_NOTE,
-  STUDIO_CAPABILITIES,
-  FEATURED_PORTFOLIO_WORK,
-  ANDROID_APP_CATEGORIES,
-  ANDROID_FLUTTER_EXPERTISE,
-  WEBSITE_PORTFOLIO_CATEGORIES,
-  PORTFOLIO_DISCLAIMER,
-  PORTFOLIO_PDF_PATH
+  DELIVERED_CLIENT_APPS,
+  WEBSITE_CATEGORY_GROUPS,
+  MARKET_REFERENCE_CATEGORIES,
+  MARKET_REFERENCE_APPS
 } from '../data/portfolioData';
 import { SITE_INFO } from '../data/siteData';
 
 const PortfolioSection: React.FC = () => {
-  const [selectedCategory, setSelectedCategory] = useState<string>('all');
-  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [selectedRefCategory, setSelectedRefCategory] = useState<string>('All');
+  const [refSearchQuery, setRefSearchQuery] = useState<string>('');
 
-  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const normalizedRefQuery = refSearchQuery.trim().toLowerCase();
 
-  const filteredCategories = useMemo(() => {
-    return WEBSITE_PORTFOLIO_CATEGORIES.filter((cat) => {
-      if (selectedCategory !== 'all' && cat.id !== selectedCategory) {
+  const filteredReferenceApps = useMemo(() => {
+    return MARKET_REFERENCE_APPS.filter((app) => {
+      if (selectedRefCategory !== 'All' && app.category !== selectedRefCategory) {
         return false;
       }
-      return true;
-    })
-      .map((cat) => {
-        if (!normalizedQuery) {
-          return cat;
-        }
-        const catMatches = cat.title.toLowerCase().includes(normalizedQuery);
-        const matchingWebsites = catMatches
-          ? cat.websites
-          : cat.websites.filter(
-              (site) =>
-                site.name.toLowerCase().includes(normalizedQuery) ||
-                site.domain.toLowerCase().includes(normalizedQuery) ||
-                String(site.number) === normalizedQuery.replace(/^#/, '')
-            );
-        return {
-          ...cat,
-          websites: matchingWebsites
-        };
-      })
-      .filter((cat) => cat.websites.length > 0);
-  }, [selectedCategory, normalizedQuery]);
+      if (!normalizedRefQuery) {
+        return true;
+      }
+      return (
+        app.name.toLowerCase().includes(normalizedRefQuery) ||
+        app.category.toLowerCase().includes(normalizedRefQuery) ||
+        app.downloads.toLowerCase().includes(normalizedRefQuery)
+      );
+    });
+  }, [selectedRefCategory, normalizedRefQuery]);
 
-  const totalMatchedWebsites = useMemo(
-    () => filteredCategories.reduce((acc, cat) => acc + cat.websites.length, 0),
-    [filteredCategories]
-  );
+  const refCategoryCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const app of MARKET_REFERENCE_APPS) {
+      counts[app.category] = (counts[app.category] || 0) + 1;
+    }
+    return counts;
+  }, []);
 
   return (
-    <div className="space-y-20 pb-20">
-      {/* KPI Metrics & Studio Overview */}
+    <div id="our-projects-section" className="space-y-20 pb-20">
+      {/* Stats Row (90+ Android Apps Published · 110+ Websites Delivered · 6+ Years Experience) */}
       <section
-        aria-label="Portfolio Summary Metrics"
+        aria-label="Portfolio Summary Statistics"
         className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
       >
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {PORTFOLIO_STATS.map((stat, idx) => (
             <div
               key={idx}
-              className="p-7 rounded-2xl bg-[#F5FAFF]/80 border border-sky-100 shadow-2xs flex flex-col justify-between text-left"
+              className="p-7 rounded-2xl bg-[#F5FAFF] border border-sky-200/80 shadow-2xs text-left transition-transform duration-200 hover:-translate-y-0.5"
             >
-              <div className="text-4xl sm:text-5xl font-black text-blue-600 font-display tracking-tight">
-                {stat.value}
+              <div className="text-4xl sm:text-5xl font-black text-blue-600 font-display tracking-tight tabular-nums">
+                <strong>{stat.value}</strong>
               </div>
-              <div className="mt-3">
-                <div className="text-base font-bold text-slate-900 font-display">
-                  {stat.label}
-                </div>
-                <p className="text-xs sm:text-sm text-slate-600 mt-1">
-                  {stat.detail}
-                </p>
+              <div className="mt-2 text-base font-bold text-slate-900 font-display">
+                <strong>{stat.label}</strong>
               </div>
             </div>
           ))}
         </div>
 
-        {/* Studio Lead & Capabilities */}
-        <div className="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-2xs">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-slate-100">
-            <div className="max-w-2xl text-left">
-              <span className="text-xs font-bold uppercase tracking-widest text-blue-600 block mb-2">
-                About Our Delivery Studio
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight font-display">
-                One studio for your website and your app
-              </h2>
-              <p className="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
-                {STUDIO_LEAD_NOTE}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <a
-                href={PORTFOLIO_PDF_PATH}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-sky-50 hover:bg-sky-100 text-blue-700 border border-sky-200 text-xs font-bold uppercase tracking-wider transition-all"
-              >
-                <FileText className="w-4 h-4" />
-                <span>View PDF Portfolio</span>
-              </a>
-              <a
-                href="/contact"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold uppercase tracking-wider transition-all shadow-sm"
-              >
-                <span>Start a Project</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-8 text-left">
-            {STUDIO_CAPABILITIES.map((cap, cIdx) => {
-              const icons = [Globe, Smartphone, Code2, Briefcase];
-              const Icon = icons[cIdx % icons.length];
-              return (
-                <div key={cap.id} className="space-y-2.5">
-                  <div className="w-10 h-10 rounded-xl bg-sky-50 border border-sky-100 text-blue-600 flex items-center justify-center">
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <h3 className="text-base font-bold text-slate-900 font-display">
-                    {cap.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    {cap.description}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
+        <p className="mt-6 text-center text-xs sm:text-sm font-bold text-slate-600">
+          <strong className="text-slate-900">90+ Android Apps Published</strong>
+          <span className="mx-2 text-slate-300" aria-hidden="true">·</span>
+          <strong className="text-slate-900">110+ Websites Delivered</strong>
+          <span className="mx-2 text-slate-300" aria-hidden="true">·</span>
+          <strong className="text-slate-900">6+ Years Experience</strong>
+        </p>
       </section>
 
-      {/* Featured Work (4 Flagship Builds) */}
+      {/* SECTION A: Delivered Client Apps (12 featured) */}
       <section
-        id="featured-portfolio-work"
-        aria-labelledby="featured-work-heading"
-        className="py-16 md:py-20 px-4 sm:px-6 lg:px-8 bg-[#F8FAFC]/80 border-y border-slate-200/80"
+        id="delivered-client-apps"
+        aria-labelledby="delivered-apps-heading"
+        className="py-16 px-4 sm:px-6 lg:px-8 bg-[#F8FAFC]/80 border-y border-slate-200/80"
       >
         <div className="max-w-7xl mx-auto">
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-100 text-blue-600 text-xs font-bold uppercase tracking-widest mb-4">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Featured Work</span>
+          <div className="max-w-3xl mb-10 text-left">
+            <span className="text-xs font-bold uppercase tracking-widest text-blue-600 block mb-2">
+              Delivered Client Work · Flutter &amp; Android
             </span>
             <h2
-              id="featured-work-heading"
+              id="delivered-apps-heading"
               className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight font-display"
             >
-              Flagship Web & Mobile Builds
+              <strong>Android Apps — 90+ Published on Google Play Store</strong>
             </h2>
-            <p className="mt-3 text-slate-600 text-base leading-relaxed">
-              Highlighted multi-platform deployments pairing native-grade Android & Flutter applications with high-converting web platforms.
+            <p className="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
+              Featured apps below; <strong className="text-slate-900">90+ Android apps published</strong> in total. Cross-platform mobile applications engineered with <strong className="text-slate-900">Flutter for Android &amp; iOS</strong> from one codebase.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {FEATURED_PORTFOLIO_WORK.map((project) => (
+          {/* 12 App Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {DELIVERED_CLIENT_APPS.map((app) => (
               <article
-                key={project.id}
-                className="group p-7 sm:p-9 rounded-3xl bg-white border border-slate-200/90 hover:border-blue-400 transition-all duration-300 flex flex-col justify-between text-left hover:shadow-xl hover:shadow-blue-500/5 hover:-translate-y-1"
+                key={app.id}
+                className="group p-6 rounded-2xl bg-white border border-slate-200/90 hover:border-blue-400 shadow-2xs hover:shadow-lg hover:shadow-blue-500/5 hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between text-left"
               >
                 <div>
-                  <div
-                    className={`h-36 rounded-2xl bg-gradient-to-br ${project.gradient} mb-6 p-6 flex flex-col justify-between border border-white/40 shadow-inner`}
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="px-3 py-1 rounded-full bg-white/95 text-[11px] font-bold text-slate-800 uppercase tracking-wider shadow-xs">
-                        {project.category}
-                      </span>
-                      <div className="w-8 h-8 rounded-full bg-white/95 flex items-center justify-center text-blue-600 shadow-xs">
-                        <Layers className="w-4 h-4" />
-                      </div>
-                    </div>
-                    <h3 className="text-xl font-bold text-white tracking-tight font-display">
-                      {project.title}
-                    </h3>
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className="text-xs font-bold uppercase tracking-wider text-blue-600">
+                      {app.category}
+                    </span>
+                    <Smartphone className="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition-colors" aria-hidden="true" />
                   </div>
-
-                  <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
-                    {project.description}
-                  </p>
+                  <h3 className="text-lg font-bold text-slate-900 font-display leading-snug mb-5">
+                    {app.name}
+                  </h3>
                 </div>
 
-                <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center gap-3">
-                  {project.links.map((link, lIdx) => (
-                    <a
-                      key={lIdx}
-                      href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${
-                        lIdx === 0
-                          ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-xs'
-                          : 'bg-sky-50 hover:bg-sky-100 text-blue-700 border border-sky-200'
-                      }`}
-                    >
-                      {link.type === 'app' ? (
-                        <Smartphone className="w-3.5 h-3.5" />
-                      ) : (
-                        <Globe className="w-3.5 h-3.5" />
-                      )}
-                      <span>{link.label}</span>
-                      <ExternalLink className="w-3 h-3 opacity-80" />
-                    </a>
-                  ))}
+                <div className="pt-4 border-t border-slate-100">
+                  <a
+                    href={app.playStoreUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold uppercase tracking-wider transition-all shadow-2xs focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                  >
+                    <span>View on Google Play</span>
+                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
                 </div>
               </article>
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* Android App Portfolio (All 12 Published Apps) */}
-      <section
-        id="android-apps-portfolio"
-        aria-labelledby="android-apps-heading"
-        className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
-      >
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 text-left">
-          <div>
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-100 text-blue-600 text-xs font-bold uppercase tracking-widest mb-3">
-              <Smartphone className="w-3.5 h-3.5" />
-              <span>Google Play Store</span>
-            </span>
-            <h2
-              id="android-apps-heading"
-              className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight font-display"
-            >
-              12 Published Android Applications
-            </h2>
-            <p className="mt-2 text-slate-600 text-sm sm:text-base max-w-2xl">
-              Production mobile applications engineered with Flutter and Android across marketplaces, dining, on-demand home services, offline POS, and AI-assisted messaging.
+          {/* Section A Ownership Disclaimer (Exact Wording with Bold Key Phrases) */}
+          <div className="mt-10 p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 text-left">
+            <h3 className="text-sm font-bold text-slate-900 mb-2">
+              <strong>Ownership Disclaimer</strong>
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              These projects were <strong className="text-slate-800">built and delivered for clients during my freelancing work</strong>. The applications listed above are publicly available Google Play Store projects. <strong className="text-slate-800">App ownership, branding, contents, trademarks, and intellectual property remain with their respective owners/clients.</strong> I <strong className="text-slate-800">claim no ownership over them</strong>; they are shared here only as examples of my design and development experience.
             </p>
           </div>
         </div>
+      </section>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* 5 App Categories Grid */}
-          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {ANDROID_APP_CATEGORIES.map((category) => (
-              <div
-                key={category.id}
-                className="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-2xs text-left flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
-                    <h3 className="text-base font-bold text-slate-900 font-display">
-                      {category.title}
-                    </h3>
-                    <span className="text-xs font-bold text-blue-600 tabular-nums shrink-0">
-                      {category.count} {category.count === 1 ? 'App' : 'Apps'}
-                    </span>
-                  </div>
+      {/* SECTION B: Websites Delivered (110+) */}
+      <section
+        id="websites-delivered-directory"
+        aria-labelledby="websites-delivered-heading"
+        className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
+      >
+        <div className="max-w-3xl mb-10 text-left">
+          <span className="text-xs font-bold uppercase tracking-widest text-blue-600 block mb-2">
+            Web Engineering Archive
+          </span>
+          <h2
+            id="websites-delivered-heading"
+            className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight font-display"
+          >
+            <strong>Websites Delivered — 110+ Projects</strong>
+          </h2>
+          <p className="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
+            Custom websites and e-commerce platforms delivered across diverse industries.
+          </p>
+        </div>
 
-                  <ul className="space-y-3">
-                    {category.apps.map((app) => (
-                      <li key={app.id}>
-                        <a
-                          href={app.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="group flex items-start justify-between gap-3 p-3 rounded-xl bg-[#F8FAFC] hover:bg-sky-50 border border-slate-100 hover:border-sky-200 transition-all"
-                        >
-                          <div className="flex items-start gap-2.5 min-w-0">
-                            <span className="w-6 h-6 rounded-lg bg-white border border-slate-200 text-blue-600 flex items-center justify-center shrink-0 text-[11px] font-bold mt-0.5">
-                              {app.id}
-                            </span>
-                            <div className="min-w-0">
-                              <div className="text-sm font-semibold text-slate-900 group-hover:text-blue-700 transition-colors leading-snug">
-                                {app.name}
-                              </div>
-                              <div className="text-[11px] text-slate-500 mt-0.5 truncate">
-                                Google Play Store
-                              </div>
-                            </div>
-                          </div>
-                          <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-blue-600 shrink-0 mt-1 transition-colors" />
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+        {/* Two-column layout on desktop, single column on mobile */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {WEBSITE_CATEGORY_GROUPS.map((group) => (
+            <div
+              key={group.id}
+              className="p-6 sm:p-7 rounded-2xl bg-white border border-slate-200/90 shadow-2xs text-left"
+            >
+              <div className="flex items-center justify-between gap-3 pb-3.5 mb-4 border-b border-slate-100">
+                <h3 className="text-base sm:text-lg font-bold text-slate-900 font-display">
+                  <strong>{group.title}</strong>
+                </h3>
+                <span className="text-xs font-semibold text-slate-500 tabular-nums shrink-0">
+                  {group.projects.length}
+                </span>
               </div>
-            ))}
-          </div>
 
-          {/* Android & Flutter Expertise Sidebar */}
-          <aside className="lg:col-span-4 p-7 rounded-2xl bg-[#F5FAFF] border border-sky-200/80 text-left space-y-6">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-blue-600 block mb-2">
-                Mobile Engineering Stack
-              </span>
-              <h3 className="text-xl font-black text-slate-900 font-display">
-                Android & Flutter Expertise
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-                Every mobile product is built for smooth daily performance, clean UI responsiveness, and reliable backend sync.
-              </p>
+              <div className="flex flex-wrap gap-2">
+                {group.projects.map((project) =>
+                  project.url ? (
+                    <a
+                      key={project.name}
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                    >
+                      <Globe className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>{project.name}</span>
+                      <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <span
+                      key={project.name}
+                      className="inline-block px-3 py-1.5 rounded-lg bg-[#F5FAFF] border border-sky-100 text-slate-800 text-xs sm:text-sm font-medium"
+                    >
+                      {project.name}
+                    </span>
+                  )
+                )}
+              </div>
             </div>
-
-            <ul className="space-y-3">
-              {ANDROID_FLUTTER_EXPERTISE.map((point, pIdx) => (
-                <li key={pIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
-                  <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
-                  <span className="leading-snug">{point}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="pt-4 border-t border-sky-200/70">
-              <a
-                href="/contact?service=Mobile%20App%20Development"
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold uppercase tracking-wider transition-all shadow-sm"
-              >
-                <span>Discuss a Mobile App</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </a>
-            </div>
-          </aside>
+          ))}
         </div>
       </section>
 
-      {/* Website Portfolio Directory (All 100 Websites across 16 Categories) */}
+      {/* SECTION C: Market Reference Apps (47) — CLEARLY SEPARATE & NOT OUR WORK */}
       <section
-        id="website-portfolio-directory"
-        aria-labelledby="websites-directory-heading"
-        className="py-16 md:py-20 px-4 sm:px-6 lg:px-8 bg-[#F8FAFC]/60 border-y border-slate-200/80"
+        id="market-reference-apps"
+        aria-labelledby="market-reference-heading"
+        className="py-16 px-4 sm:px-6 lg:px-8 bg-slate-100/80 border-y-2 border-slate-300"
       >
         <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 text-left">
-            <div>
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-100 text-blue-600 text-xs font-bold uppercase tracking-widest mb-3">
-                <Globe className="w-3.5 h-3.5" />
-                <span>Complete Web Directory</span>
+          <div className="mb-8 text-left space-y-4">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="inline-block px-3 py-1 rounded-md bg-amber-100 border border-amber-300 text-amber-900 text-xs font-extrabold uppercase tracking-wider">
+                Market Reference — Not Our Work
               </span>
-              <h2
-                id="websites-directory-heading"
-                className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight font-display"
-              >
-                100 Delivered Websites Across 16 Industries
-              </h2>
-              <p className="mt-2 text-slate-600 text-sm sm:text-base max-w-2xl">
-                Browse the complete archive of 100 client websites. Filter by industry sector or search by brand name, domain, or project number.
-              </p>
+              <span className="text-xs font-semibold text-slate-600">
+                47 Public Play Store Examples
+              </span>
             </div>
 
-            {/* Search Input */}
-            <div className="w-full lg:w-80 relative">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search 100 websites or domains..."
-                aria-label="Search delivered websites"
-                className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-white border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 text-sm text-slate-800 placeholder:text-slate-400 outline-none transition-all shadow-2xs"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery('')}
-                  aria-label="Clear search"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              )}
-            </div>
-          </div>
-
-          {/* 16 Industry Filter Controls */}
-          <div
-            role="tablist"
-            aria-label="Filter websites by category"
-            className="flex flex-wrap gap-2 pb-8 mb-8 border-b border-slate-200/80"
-          >
-            <button
-              type="button"
-              onClick={() => setSelectedCategory('all')}
-              className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all border ${
-                selectedCategory === 'all'
-                  ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
-                  : 'bg-white text-slate-600 border-slate-200 hover:border-blue-300 hover:text-blue-600'
-              }`}
+            <h2
+              id="market-reference-heading"
+              className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight font-display"
             >
-              All Categories (100)
-            </button>
-            {WEBSITE_PORTFOLIO_CATEGORIES.map((cat) => {
-              const active = selectedCategory === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => setSelectedCategory(cat.id)}
-                  className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-all border ${
-                    active
-                      ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
-                      : 'bg-white text-slate-600 border-slate-200 hover:border-blue-300 hover:text-blue-600'
-                  }`}
-                >
-                  {cat.title.replace('E-commerce Websites: ', '')} ({cat.count})
-                </button>
-              );
-            })}
+              <strong>Pakistani App Market Reference — Apps Like These, We Can Build for You</strong>
+            </h2>
+
+            <p className="text-sm sm:text-base text-slate-700 leading-relaxed max-w-4xl">
+              Notable Pakistani Play Store apps by category, shared as market examples of app types we design and develop.{' '}
+              <strong className="text-slate-900">
+                These apps were published by their own brand/product companies and are NOT Novexa Solutions&apos; work.
+              </strong>
+            </p>
           </div>
 
-          {/* Results Summary */}
-          <div className="mb-6 flex items-center justify-between text-xs font-semibold text-slate-500">
-            <span>
-              Showing <strong className="text-slate-900">{totalMatchedWebsites}</strong>{' '}
-              {totalMatchedWebsites === 1 ? 'website' : 'websites'} across{' '}
-              <strong className="text-slate-900">{filteredCategories.length}</strong>{' '}
-              {filteredCategories.length === 1 ? 'category' : 'categories'}
-            </span>
-            {(selectedCategory !== 'all' || searchQuery) && (
+          {/* Search & Category Filter Bar */}
+          <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 mb-8 space-y-5 shadow-2xs">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="w-full md:w-96 relative">
+                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
+                <input
+                  type="text"
+                  value={refSearchQuery}
+                  onChange={(e) => setRefSearchQuery(e.target.value)}
+                  placeholder="Search 47 market reference apps..."
+                  aria-label="Search market reference apps"
+                  className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-[#F8FAFC] border border-slate-300 focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20 text-sm text-slate-900 placeholder:text-slate-500 outline-none transition-all"
+                />
+                {refSearchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setRefSearchQuery('')}
+                    aria-label="Clear search"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
+
+              <div className="text-xs font-semibold text-slate-600 tabular-nums">
+                Showing <strong className="text-slate-900">{filteredReferenceApps.length}</strong> of{' '}
+                <strong className="text-slate-900">{MARKET_REFERENCE_APPS.length}</strong> market reference apps
+              </div>
+            </div>
+
+            {/* Category Filter Buttons */}
+            <div
+              role="group"
+              aria-label="Filter market reference apps by category"
+              className="flex flex-wrap gap-2"
+            >
               <button
                 type="button"
-                onClick={() => {
-                  setSelectedCategory('all');
-                  setSearchQuery('');
-                }}
-                className="text-blue-600 hover:text-blue-700 font-bold"
+                onClick={() => setSelectedRefCategory('All')}
+                className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-colors border focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                  selectedRefCategory === 'All'
+                    ? 'bg-slate-900 text-white border-slate-900'
+                    : 'bg-white text-slate-700 border-slate-300 hover:border-slate-500'
+                }`}
               >
-                Reset Filters
+                All Categories ({MARKET_REFERENCE_APPS.length})
               </button>
-            )}
+              {MARKET_REFERENCE_CATEGORIES.map((category) => {
+                const isSelected = selectedRefCategory === category;
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    onClick={() => setSelectedRefCategory(category)}
+                    className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-colors border focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                      isSelected
+                        ? 'bg-slate-900 text-white border-slate-900'
+                        : 'bg-white text-slate-700 border-slate-300 hover:border-slate-500'
+                    }`}
+                  >
+                    {category} ({refCategoryCounts[category] || 0})
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
-          {/* Categorized Website Cards */}
-          {filteredCategories.length > 0 ? (
-            <div className="space-y-10">
-              {filteredCategories.map((category) => (
-                <div
-                  key={category.id}
-                  className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-2xs text-left"
+          {/* Text-Only Market Reference Cards (NO app logos, icons, or screenshots) */}
+          {filteredReferenceApps.length > 0 ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {filteredReferenceApps.map((app) => (
+                <article
+                  key={`${app.category}-${app.name}`}
+                  className="p-5 rounded-xl bg-white border border-slate-200 hover:border-slate-400 transition-colors flex flex-col justify-between text-left"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
-                    <h3 className="text-lg sm:text-xl font-bold text-slate-900 font-display">
-                      {category.title}
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
+                      <span className="text-amber-900 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded">
+                        Market Reference — Not Our Work
+                      </span>
+                      <span className="text-slate-600 tabular-nums shrink-0">
+                        {app.downloads}
+                      </span>
+                    </div>
+
+                    <div className="text-xs font-bold text-slate-500 pt-1">
+                      <strong>{app.category}</strong>
+                    </div>
+
+                    <h3 className="text-base font-bold text-slate-900 font-display leading-snug">
+                      {app.name}
                     </h3>
-                    <span className="text-xs font-bold text-blue-600 bg-sky-50 border border-sky-100 px-3 py-1 rounded-lg tabular-nums">
-                      {category.websites.length}{' '}
-                      {category.websites.length === 1 ? 'Website' : 'Websites'}
-                    </span>
+
+                    <p className="text-[11px] text-slate-500 tabular-nums">
+                      {app.downloads} · Downloads as checked Oct 2026
+                    </p>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
-                    {category.websites.map((site) => (
-                      <a
-                        key={`${category.id}-${site.number}`}
-                        href={site.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#F8FAFC]/80 hover:bg-sky-50/90 border border-slate-200/70 hover:border-blue-300 transition-all"
-                      >
-                        <div className="flex items-center gap-3 min-w-0">
-                          <span className="text-[11px] font-mono font-bold text-slate-400 group-hover:text-blue-600 tabular-nums shrink-0 w-7">
-                            #{String(site.number).padStart(2, '0')}
-                          </span>
-                          <div className="min-w-0">
-                            <div className="text-sm font-bold text-slate-900 group-hover:text-blue-700 truncate transition-colors">
-                              {site.name}
-                            </div>
-                            <div className="text-xs text-slate-500 truncate">
-                              {site.domain}
-                            </div>
-                          </div>
-                        </div>
-                        <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-blue-600 shrink-0 transition-colors" />
-                      </a>
-                    ))}
+                  <div className="pt-4 mt-4 border-t border-slate-100">
+                    <a
+                      href={app.playStoreUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 hover:text-blue-800 hover:underline focus:outline-none focus:ring-2 focus:ring-blue-500 rounded"
+                    >
+                      <span>View on Google Play</span>
+                      <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
                   </div>
-                </div>
+                </article>
               ))}
             </div>
           ) : (
-            <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center">
-              <p className="text-slate-700 font-semibold text-base mb-2">
-                No websites match "{searchQuery}"
-              </p>
-              <p className="text-slate-500 text-sm mb-5">
-                Try another keyword or clear the active category filter.
+            <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center">
+              <p className="text-slate-800 font-bold text-sm mb-2">
+                No market reference apps match &ldquo;{refSearchQuery}&rdquo;
               </p>
               <button
                 type="button"
                 onClick={() => {
-                  setSelectedCategory('all');
-                  setSearchQuery('');
+                  setSelectedRefCategory('All');
+                  setRefSearchQuery('');
                 }}
-                className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold uppercase tracking-wider transition-all"
+                className="mt-2 px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors"
               >
-                Show All 100 Websites
+                Reset Filter &amp; Show All 47
               </button>
             </div>
           )}
+
+          {/* Section C Ownership Disclaimer (Exact Wording with Bold Key Phrases) */}
+          <div className="mt-10 p-5 sm:p-6 rounded-2xl bg-white border border-slate-300 text-left">
+            <h3 className="text-sm font-bold text-slate-900 mb-2">
+              <strong>Ownership Disclaimer</strong>
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              The applications listed in this market reference section are publicly available Google Play Store projects published by their own brand/product companies. They are{' '}
+              <strong className="text-slate-900">NOT Novexa Solutions&apos; work</strong>, and we{' '}
+              <strong className="text-slate-900">did not build or deliver them</strong>.{' '}
+              <strong className="text-slate-900">
+                App ownership, branding, contents, trademarks, and intellectual property remain with their respective owners/clients.
+              </strong>{' '}
+              We <strong className="text-slate-900">claim no ownership over them</strong>; they are shared here{' '}
+              <strong className="text-slate-900">only as market examples</strong> of the kinds of apps we can design and develop for clients. Download figures are Play Store buckets as checked in October 2026 and may have changed.
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* Partnership / White-Label CTA + Disclaimer */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8">
+      {/* Bottom CTA */}
+      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-sky-50/90 via-white to-blue-50/90 border border-sky-200 flex flex-col lg:flex-row items-center justify-between gap-8 text-left shadow-sm">
-          <div className="max-w-2xl space-y-3">
-            <span className="text-xs font-bold uppercase tracking-widest text-blue-600 block">
-              Agency & Direct Engagements
-            </span>
+          <div className="max-w-2xl space-y-2">
             <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight font-display">
-              Direct projects, or white-label under your brand
+              <strong>Have a project in mind? Let&apos;s build it.</strong>
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Need a reliable web or mobile engineering partner for an upcoming launch, store migration, Flutter build, or white-label agency overflow? Reach out with your brief.
+              Discuss your web platform or Flutter mobile application (Android &amp; iOS from one codebase) with our team.
             </p>
           </div>
 
           <div className="flex flex-col sm:flex-row items-center gap-3 w-full lg:w-auto shrink-0">
             <a
               href="/contact"
-              className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold uppercase tracking-wider transition-all shadow-sm flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold uppercase tracking-wider transition-all shadow-sm flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
             >
-              <span>Request a Quote</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>Start a Project</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </a>
             <a
               href={`mailto:${SITE_INFO.email}`}
-              className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-xs font-bold tracking-wider transition-all flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
             >
-              <Mail className="w-4 h-4 text-blue-600" />
+              <Mail className="w-4 h-4 text-blue-600" aria-hidden="true" />
               <span>{SITE_INFO.email}</span>
             </a>
           </div>
-        </div>
-
-        {/* Exact PDF Disclaimer */}
-        <div className="p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200/80 text-left">
-          <p className="text-xs text-slate-500 leading-relaxed">
-            {PORTFOLIO_DISCLAIMER}
-          </p>
         </div>
       </section>
     </div>

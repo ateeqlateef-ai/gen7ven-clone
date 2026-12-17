@@ -225,10 +225,10 @@ const App: React.FC = () => {
                 <span>Verified Track Record</span>
               </span>
               <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-slate-900 tracking-tight leading-tight font-display">
-                Websites & Mobile Apps Portfolio
+                <strong>Our Projects</strong>
               </h1>
               <p className="mt-5 text-slate-600 text-base sm:text-lg leading-relaxed max-w-3xl mx-auto font-normal">
-                Explore 100 delivered websites across 16 industries and 12 published Android applications live on Google Play — engineered for performance, scalability, and commercial results.
+                <strong className="text-slate-900">90+ Android apps published</strong> and <strong className="text-slate-900">110+ websites successfully delivered</strong> — spanning custom websites, e-commerce platforms, and cross-platform <strong className="text-slate-900">Flutter apps for Android &amp; iOS</strong>.
               </p>
             </header>
 

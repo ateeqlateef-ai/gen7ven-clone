@@ -52,19 +52,19 @@ export const CORE_SERVICES: ServiceItem[] = [
   {
     id: 'mobile-app-development',
     title: 'Mobile App Development',
-    shortDesc: 'Native and cross-platform mobile apps delivering uncompromising performance, offline capabilities, and fluid interactions.',
-    fullDesc: 'We engineer intuitive mobile experiences for iOS and Android that feel native, responsive, and tactile. By combining modern cross-platform frameworks with native optimization, we reduce time-to-market while guaranteeing 60fps performance and robust offline capabilities.',
-    businessValue: 'Engages customers directly on their primary personal devices with push messaging, biometric security, and responsive offline handling.',
-    problemSolved: 'Eliminates platform disparity and fragmented codebases by delivering unified, pristine mobile products across all devices.',
+    shortDesc: 'Cross-platform Flutter and native mobile apps for Android & iOS delivering smooth 60fps performance, offline capabilities, and fluid interactions.',
+    fullDesc: 'We engineer intuitive mobile experiences for Android and iOS using Flutter (one codebase for both platforms) alongside native and React Native architectures. We reduce time-to-market while guaranteeing responsive 60fps performance, clean UI fidelity, and robust offline capabilities.',
+    businessValue: 'Engages customers directly on Android and iOS from one Flutter codebase, with push messaging, biometric security, and responsive offline handling.',
+    problemSolved: 'Eliminates platform disparity and fragmented codebases by delivering unified, pristine Android & iOS mobile products from one codebase.',
     deliverables: [
-      'iOS & Android Cross-Platform Development',
-      'React Native Application Architecture',
+      'Flutter Cross-Platform Development (Android & iOS, One Codebase)',
+      'React Native & Native Mobile Architecture',
       'Offline-First Data Storage & Background Sync',
       'Biometric Security & Secure Enclave Integration',
       'Push Notification & Real-Time Messaging Systems',
-      'App Store & Google Play Submission & Compliance'
+      'Google Play & App Store Submission & Compliance'
     ],
-    technologies: ['React Native', 'TypeScript', 'iOS', 'Android', 'Redux / Zustand', 'SQLite'],
+    technologies: ['Flutter', 'Dart', 'Android', 'iOS', 'React Native', 'SQLite'],
     iconName: 'Smartphone'
   },
   {
@@ -209,13 +209,13 @@ export const PROJECT_SHOWCASES: ProjectShowcase[] = [
     title: 'Cross-Border Wealth & Treasury Suite',
     category: 'FinTech Mobile Application',
     servicesProvided: ['Mobile App Development', 'UI/UX Design'],
-    description: 'A cross-platform mobile application providing instant multi-currency treasury management, real-time FX conversions, and biometrically secured approvals.',
+    description: 'A cross-platform mobile application built for Android & iOS from one codebase, providing instant multi-currency treasury management, real-time FX conversions, and biometrically secured approvals.',
     outcomes: [
       'Native 60fps interaction rendering on iOS & Android',
       'Encrypted offline transaction logging and background sync',
       'Biometric authentication with FaceID & fingerprint fallback'
     ],
-    techStack: ['React Native', 'TypeScript', 'Biometric Enclave', 'Redux Toolkit'],
+    techStack: ['Flutter', 'React Native', 'TypeScript', 'Biometric Enclave', 'State Management'],
     featuredImageGradient: 'from-cyan-600/20 via-blue-600/20 to-slate-900'
   },
   {
@@ -255,7 +255,7 @@ export const TECH_CAPABILITIES: TechCapability[] = [
   },
   {
     category: 'Mobile Engineering',
-    technologies: ['React Native', 'iOS (Swift UI concepts)', 'Android (Kotlin concepts)', 'Expo', 'Offline Sync', 'Biometrics']
+    technologies: ['Flutter (Android & iOS)', 'Dart', 'React Native', 'Android (Kotlin concepts)', 'iOS (Swift UI concepts)', 'Offline Sync', 'Biometrics']
   },
   {
     category: 'Backend & Cloud Infrastructure',
